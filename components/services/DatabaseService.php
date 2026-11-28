@@ -25,7 +25,7 @@ class DatabaseService
     }
 
     /**
-     * Получаем общую информацию о книгах, авторах книги и жанре
+     * Returns basic book data including authors and genres.
      *
      * @param int $limit
      * @param array $filter
@@ -114,7 +114,7 @@ class DatabaseService
                 ->execute();
 
             if($resultInsert > 0){
-                Yii::warning('не получилось добавить категорию '. $categoryId . ' для книги '. $id);
+                Yii::warning('Failed to add category '. $categoryId . ' for book '. $id);
             }
         }
         return true;
@@ -149,7 +149,7 @@ class DatabaseService
                 ->execute();
 
             if($resultInsert > 0){
-                Yii::warning('не получилось добавить автора '. $authorId . ' для книги '. $id);
+                Yii::warning('Failed to add author '. $authorId . ' for book '. $id);
             }
         }
         return true;
@@ -213,11 +213,11 @@ class DatabaseService
         $db = Yii::$app->db;
         $bookData = $bookDTO->toArray();
 
-        //использую транзакцию чтобы в случае ошибки откатить изменения
+        // Use a transaction so changes can be rolled back on error
         $transaction =  $db->beginTransaction();
 
         if ($transaction === null) {
-            throw new Exception("Ошибка старта транзакции при добавлении записи для книги");
+            throw new Exception("Failed to start a transaction while adding a book");
         }
 
         try {
@@ -250,7 +250,7 @@ class DatabaseService
             throw $e;
         }
 
-        Yii::error('При Добавлении книги скрипт обошел конструкцию Try Catch такого не должно быть!');
+        Yii::error('Unexpected code path while adding a book: try/catch was bypassed');
         return false;
     }
 
@@ -313,7 +313,7 @@ class DatabaseService
     }
 
     /**
-     * делаем where на основе фильтра
+     * Builds a WHERE condition from the given filter.
      *
      * @param array $filter
      * @return array
@@ -324,7 +324,7 @@ class DatabaseService
         $nameSearch = $filter['nameSearch'];
 
         if(!isset($category, $nameSearch)) {
-            Yii::warning('неправильно передали значение ключей в массив фильтра');
+            Yii::warning('Invalid filter array keys were provided');
             return [];
         }
 
@@ -340,7 +340,7 @@ class DatabaseService
                 $whereColumn = "category.name";
                 break;
             default:
-                Yii::warning('из комбобокса пришла неправильная категория = ' . $category);
+                Yii::warning('Invalid category received from the combobox: ' . $category);
                 return [];
         }
 

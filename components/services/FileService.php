@@ -9,7 +9,7 @@ class FileService
     public string $relImgPath = "img/";
 
     /**
-     * Загружает изображение на сервер - возвращает относительный путь
+     * Uploads an image to the server and returns the relative path.
      *
      * @param string $tempPath
      * @param string $fileName
@@ -26,8 +26,7 @@ class FileService
         if (move_uploaded_file($tempPath, $uploadFilePath)) {
            return $uploadFilePath;
         }
-        Yii::error('При загрузке изображения произошла ошибка в функции move_uploaded_file,
-        загрузка происходила в путь '.$uploadFilePath);
+        Yii::error('Image upload failed in move_uploaded_file, target path: '.$uploadFilePath);
         return null;
     }
 }
