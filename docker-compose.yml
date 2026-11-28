@@ -1,9 +1,38 @@
-version: '2'
 services:
   php:
-    image: yiisoftware/yii2-php:7.4-apache
-    volumes:
-      - ~/.composer-docker/cache:/root/.composer/cache:delegated
-      - ./:/app:delegated
+    image: yiisoftware/yii2-php:8.4-apache
     ports:
       - '8000:80'
+    volumes:
+      - ./:/app:delegated
+      - composer-cache:/root/.composer/cache:delegated
+    environment:
+      DB_HOST: mysql
+      DB_NAME: library
+      DB_USER: library
+      DB_PASSWORD: library
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.0
+    ports:
+      - '3306:3306'
+    environment:
+      MYSQL_DATABASE: library
+      MYSQL_USER: library
+      MYSQL_PASSWORD: library
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./other_files/library.sql:/docker-entrypoint-initdb.d/library.sql:ro
+    healthcheck:
+      test: ['CMD', 'mysqladmin', 'ping', '-h', 'localhost', '-uroot', '-proot']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
+  composer-cache:
