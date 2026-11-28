@@ -41,7 +41,7 @@ class FormController extends Controller
                 $resultAdd  = $model->addBook();
                 break;
             default:
-                throw new InvalidArgumentException('Неправильный тип данных для добавления');
+                throw new InvalidArgumentException('Invalid data type for create');
         }
 
         return $this->render('resultInsertPage', $resultAdd);
@@ -68,7 +68,7 @@ class FormController extends Controller
                 $resultUpdate  = $model->updateAuthors();
                 break;
             default:
-                throw new InvalidArgumentException('Неправильный тип данных для обновления');
+                throw new InvalidArgumentException('Invalid data type for update');
         }
 
         return $this->render('resultUpdatePage', ['resultUpdate' => $resultUpdate]);
@@ -93,7 +93,7 @@ class FormController extends Controller
                 break;
             default:
                 $resultDelete = false;
-                throw new InvalidArgumentException('Неправильный тип данных для удаления');
+                throw new InvalidArgumentException('Invalid data type for delete');
         }
 
         return $this->render('resultDeletePage', ['resultDelete' => $resultDelete, 'type' => $type]);

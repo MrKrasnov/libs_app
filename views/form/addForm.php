@@ -29,7 +29,7 @@ $this->title = 'Forms add notes';
         <button type="submit" class="btn btn-primary shadow">Add a Author</button>
     </form>
 
-    <!-- Форма для книг -->
+    <!-- Book form -->
     <form action="<?= Url::to(['/form/add', 'type' => 'book']) ?>" method="POST" class="mt-5" enctype="multipart/form-data">
         <h3>Form for book</h3>
         <div class="form-group">

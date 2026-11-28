@@ -2,10 +2,10 @@
 -- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
--- Хост: 127.0.0.1:3306
--- Время создания: Июл 22 2023 г., 15:25
--- Версия сервера: 8.0.30
--- Версия PHP: 8.1.9
+-- Host: 127.0.0.1:3306
+-- Generation time: Jul 22, 2023, 15:25
+-- Server version: 8.0.30
+-- PHP version: 8.1.9
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -18,13 +18,13 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- База данных: `library`
+-- Database: `library`
 --
 
 -- --------------------------------------------------------
 
 --
--- Структура таблицы `author`
+-- Table structure for `author`
 --
 
 CREATE TABLE `author` (
@@ -33,7 +33,7 @@ CREATE TABLE `author` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Дамп данных таблицы `author`
+-- Dumping data for table `author`
 --
 
 INSERT INTO `author` (`id`, `name`) VALUES
@@ -42,7 +42,7 @@ INSERT INTO `author` (`id`, `name`) VALUES
 -- --------------------------------------------------------
 
 --
--- Структура таблицы `book`
+-- Table structure for `book`
 --
 
 CREATE TABLE `book` (
@@ -56,7 +56,7 @@ CREATE TABLE `book` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Дамп данных таблицы `book`
+-- Dumping data for table `book`
 --
 
 INSERT INTO `book` (`id`, `title`, `description`, `img`, `created_at`, `updated_at`, `deleted_at`) VALUES
@@ -66,7 +66,7 @@ INSERT INTO `book` (`id`, `title`, `description`, `img`, `created_at`, `updated_
 -- --------------------------------------------------------
 
 --
--- Структура таблицы `books_authors`
+-- Table structure for `books_authors`
 --
 
 CREATE TABLE `books_authors` (
@@ -76,7 +76,7 @@ CREATE TABLE `books_authors` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Дамп данных таблицы `books_authors`
+-- Dumping data for table `books_authors`
 --
 
 INSERT INTO `books_authors` (`id`, `books_id`, `authors_id`) VALUES
@@ -86,7 +86,7 @@ INSERT INTO `books_authors` (`id`, `books_id`, `authors_id`) VALUES
 -- --------------------------------------------------------
 
 --
--- Структура таблицы `books_categories`
+-- Table structure for `books_categories`
 --
 
 CREATE TABLE `books_categories` (
@@ -96,7 +96,7 @@ CREATE TABLE `books_categories` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Дамп данных таблицы `books_categories`
+-- Dumping data for table `books_categories`
 --
 
 INSERT INTO `books_categories` (`id`, `books_id`, `categories_id`) VALUES
@@ -107,7 +107,7 @@ INSERT INTO `books_categories` (`id`, `books_id`, `categories_id`) VALUES
 -- --------------------------------------------------------
 
 --
--- Структура таблицы `category`
+-- Table structure for `category`
 --
 
 CREATE TABLE `category` (
@@ -116,7 +116,7 @@ CREATE TABLE `category` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Дамп данных таблицы `category`
+-- Dumping data for table `category`
 --
 
 INSERT INTO `category` (`id`, `name`) VALUES
@@ -124,23 +124,23 @@ INSERT INTO `category` (`id`, `name`) VALUES
 (2, 'philosophy');
 
 --
--- Индексы сохранённых таблиц
+-- Indexes for dumped tables
 --
 
 --
--- Индексы таблицы `author`
+-- Indexes for table `author`
 --
 ALTER TABLE `author`
   ADD PRIMARY KEY (`id`);
 
 --
--- Индексы таблицы `book`
+-- Indexes for table `book`
 --
 ALTER TABLE `book`
   ADD PRIMARY KEY (`id`);
 
 --
--- Индексы таблицы `books_authors`
+-- Indexes for table `books_authors`
 --
 ALTER TABLE `books_authors`
   ADD PRIMARY KEY (`id`),
@@ -148,7 +148,7 @@ ALTER TABLE `books_authors`
   ADD KEY `books_authors_author_null_fk` (`authors_id`);
 
 --
--- Индексы таблицы `books_categories`
+-- Indexes for table `books_categories`
 --
 ALTER TABLE `books_categories`
   ADD PRIMARY KEY (`id`),
@@ -156,58 +156,58 @@ ALTER TABLE `books_categories`
   ADD KEY `books_categories_category_null_fk` (`categories_id`);
 
 --
--- Индексы таблицы `category`
+-- Indexes for table `category`
 --
 ALTER TABLE `category`
   ADD PRIMARY KEY (`id`);
 
 --
--- AUTO_INCREMENT для сохранённых таблиц
+-- AUTO_INCREMENT for dumped tables
 --
 
 --
--- AUTO_INCREMENT для таблицы `author`
+-- AUTO_INCREMENT for table `author`
 --
 ALTER TABLE `author`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT для таблицы `book`
+-- AUTO_INCREMENT for table `book`
 --
 ALTER TABLE `book`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- AUTO_INCREMENT для таблицы `books_authors`
+-- AUTO_INCREMENT for table `books_authors`
 --
 ALTER TABLE `books_authors`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT для таблицы `books_categories`
+-- AUTO_INCREMENT for table `books_categories`
 --
 ALTER TABLE `books_categories`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT для таблицы `category`
+-- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
   MODIFY `id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
--- Ограничения внешнего ключа сохраненных таблиц
+-- Constraints for dumped tables
 --
 
 --
--- Ограничения внешнего ключа таблицы `books_authors`
+-- Constraints for table `books_authors`
 --
 ALTER TABLE `books_authors`
   ADD CONSTRAINT `books_authors_author_null_fk` FOREIGN KEY (`authors_id`) REFERENCES `author` (`id`),
   ADD CONSTRAINT `books_authors_books_null_fk` FOREIGN KEY (`books_id`) REFERENCES `book` (`id`);
 
 --
--- Ограничения внешнего ключа таблицы `books_categories`
+-- Constraints for table `books_categories`
 --
 ALTER TABLE `books_categories`
   ADD CONSTRAINT `books_categories_books_null_fk` FOREIGN KEY (`books_id`) REFERENCES `book` (`id`),

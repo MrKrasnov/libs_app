@@ -28,13 +28,13 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $category = $request->post('category');
 
         if($category === false) {
-            Yii::error('Не правильный запрос, записать категорию не удалось');
+            Yii::error('Invalid request, failed to save the category');
             return [
                 'resultAdd' => false,
             ];
@@ -57,13 +57,13 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $author = $request->post('author');
 
         if($author === false) {
-            Yii::error('Не правильный запрос, записать автора не удалось');
+            Yii::error('Invalid request, failed to save the author');
             return [
                 'resultAdd' => false,
             ];
@@ -85,13 +85,13 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $bookID  = $request->post('id');
 
         if(!isset($bookID)) {
-            throw new InvalidArgumentException('Ожидали получить Id книги');
+            throw new InvalidArgumentException('Expected book ID');
         }
 
         $resultDelete = Yii::$app->DatabaseService->deleteBook($bookID);
@@ -103,7 +103,7 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $title              = $request->post('bookTitle');
@@ -112,7 +112,7 @@ class FormModel extends Model
         $idCategories       = $request->post('categories');
 
         if(!isset($title, $bookDescription, $idAuthors, $idCategories)) {
-            throw new InvalidArgumentException('При добавлении новой книги не получили необходимые данные из запроса');
+            throw new InvalidArgumentException('Required data is missing from the request when adding a new book');
         }
 
         $imgPath = null;
@@ -143,14 +143,14 @@ class FormModel extends Model
         $id      = $request->get('id');
 
         if(!isset($id)) {
-            Yii::error('Не пришел id книги');
-            throw new InvalidArgumentException('Не пришел id книги');
+            Yii::error('Book ID was not provided');
+            throw new InvalidArgumentException('Book ID was not provided');
         }
 
         $bookData      = Yii::$app->DatabaseService->getDataBookById($id);
 
         if($bookData === false) {
-            throw new InvalidConfigException('Книга с указанным идентификатором не найдена.');
+            throw new InvalidConfigException('Book with the specified ID was not found.');
         }
 
         $allCategories = Yii::$app->DatabaseService->getAllCategories();
@@ -183,14 +183,14 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id      = $request->post('id');
         $title   = $request->post('title');
 
         if(!isset($id, $title)) {
-            throw new InvalidArgumentException('При изменении заголовка книги не получили необходимые данные из запроса');
+            throw new InvalidArgumentException('Required data is missing from the request when updating the book title');
         }
 
         $title = trim($title);
@@ -204,14 +204,14 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id      = $request->post('id');
         $description   = $request->post('description');
 
         if(!isset($id, $description)) {
-            throw new InvalidArgumentException('При изменении описания книги не получили необходимые данные из запроса');
+            throw new InvalidArgumentException('Required data is missing from the request when updating the book description');
         }
 
         $description = trim($description);
@@ -225,28 +225,28 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id      = $request->post('id');
 
         if(!isset($id)) {
-            throw new InvalidArgumentException('При изменении изображения книги не получили идентификатор');
+            throw new InvalidArgumentException('Book ID is missing when updating the book image');
         }
 
         if( !empty($_FILES['img']) && !empty($_FILES['img']['tmp_name']) ) {
             $imgPath = $this->uploadImageToServer($_FILES['img']);
             if(!isset($imgPath)) {
-                Yii::error('Не смогли загрузить изображение на сервер когда обновляли для книги изображение');
+                Yii::error('Failed to upload the image to the server while updating the book image');
                 return false;
             }
             $resultUpdate = Yii::$app->DatabaseService->updateImgBookById($id, $imgPath);
             return $resultUpdate;
         } else {
-            throw new InvalidArgumentException('При изменении изображения книги не получили файл изображения');
+            throw new InvalidArgumentException('Image file is missing when updating the book image');
         }
 
-        Yii::error('При изменении изображения книги скрипт обошел return или исключение, такого быть не должно');
+        Yii::error('Unexpected code path while updating the book image: return or exception was bypassed');
         return false;
     }
 
@@ -255,14 +255,14 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id      = $request->post('id');
         $categories      = $request->post('addCategories');
 
         if(!isset($id, $categories)) {
-            throw new InvalidArgumentException('При изменении категорий книги не получили необходимые данные');
+            throw new InvalidArgumentException('Required data is missing when updating book categories');
         }
 
         $resultUpdate = Yii::$app->DatabaseService->addCategoriesByBookById($id, $categories);
@@ -274,14 +274,14 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id         = $request->post('id');
         $categories = $request->post('removeCategories');
 
         if(!isset($id, $categories)) {
-            throw new InvalidArgumentException('При удалении категорий книги не получили необходимые данные');
+            throw new InvalidArgumentException('Required data is missing when deleting book categories');
         }
 
         $resultDelete = Yii::$app->DatabaseService->deleteCategoryByBookId($id, $categories);
@@ -293,14 +293,14 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id      = $request->post('id');
         $authors      = $request->post('addAuthors');
 
         if(!isset($id, $authors)) {
-            throw new InvalidArgumentException('При изменении автора книги не получили необходимые данные');
+            throw new InvalidArgumentException('Required data is missing when updating book authors');
         }
 
         $resultUpdate = Yii::$app->DatabaseService->addAuthorsByBookById($id, $authors);
@@ -312,14 +312,14 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id         = $request->post('id');
         $authors    = $request->post('removeAuthors');
 
         if(!isset($id, $authors)) {
-            throw new InvalidArgumentException('При удалении авторов книги не получили необходимые данные');
+            throw new InvalidArgumentException('Required data is missing when deleting book authors');
         }
 
         $resultDelete = Yii::$app->DatabaseService->deleteAuthorsByBookId($id, $authors);
@@ -332,13 +332,13 @@ class FormModel extends Model
         $request = Yii::$app->request;
 
         if (!$request->isPost) {
-            throw new BadRequestHttpException('Неправильный тип запроса');
+            throw new BadRequestHttpException('Invalid request method');
         }
 
         $id      = $request->post('id');
 
         if(!isset($id)) {
-            throw new InvalidArgumentException('При удалении изображения книги не получили идентификатор');
+            throw new InvalidArgumentException('Book ID is missing when deleting the book image');
         }
 
         $resultDelete = Yii::$app->DatabaseService->updateImgBookById($id, null);
@@ -363,15 +363,15 @@ class FormModel extends Model
     private function uploadImageToServer(array $imgFile) : ?string
     {
         if(!$this->isValidImgFile($imgFile)) {
-            Yii::error('Файл с изображением имеет не правильный тип, изображение не удалось загрузить');
+            Yii::error('Image file has an invalid type, upload failed');
             return null;
         }
 
         $fileSize = $imgFile["size"];
 
-        $maxFileSize = 2 * 1024 * 1024; // 2 МБ в байтах
+        $maxFileSize = 2 * 1024 * 1024; // 2 MB in bytes
         if ($fileSize > $maxFileSize) {
-            Yii::error('Файл с изображением превышает память в 2мб');
+            Yii::error('Image file exceeds the 2 MB size limit');
             return null;
         }
 

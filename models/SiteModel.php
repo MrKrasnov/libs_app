@@ -19,7 +19,7 @@ class SiteModel extends Model
             $booksData = Yii::$app->DatabaseService->getBasicDataBooks(16);
         }
 
-        //проверим данные для книг
+        // Validate book data
         foreach ($booksData as $index => $bookData) {
             $img        = $bookData['img'] ?? null;
             $categories = $bookData['categories'] ?? null;
@@ -53,7 +53,7 @@ class SiteModel extends Model
     private function getBooks(string $nameSearch, string $category) : array
     {
         if (empty($nameSearch)) {
-            Yii::warning('Из поискового инпута пришла пустая строка');
+            Yii::warning('Empty string received from the search input');
             $booksData = Yii::$app->DatabaseService->getBasicDataBooks(20);
         } else {
             $nameSearch = trim($nameSearch);

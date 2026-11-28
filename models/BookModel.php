@@ -15,14 +15,14 @@ class BookModel extends Model
         $id      = $request->get('id');
 
         if(!isset($id)) {
-            Yii::error('на страницу книги не пришел ожидаемый параметр в GET запросе');
-            throw new InvalidArgumentException('на страницу книги не пришел ожидаемый параметр в GET запросе');
+            Yii::error('Expected GET parameter is missing on the book page');
+            throw new InvalidArgumentException('Expected GET parameter is missing on the book page');
         }
 
         $bookData = Yii::$app->DatabaseService->getDataBookById($id);
 
         if($bookData === false) {
-            throw new InvalidConfigException('Книга с указанным идентификатором не найдена.');
+            throw new InvalidConfigException('Book with the specified ID was not found.');
         }
 
         $img        = $bookData['img'] ?? null;
