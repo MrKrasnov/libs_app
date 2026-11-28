@@ -19,15 +19,10 @@ class Yii {
 }
 
 /**
- * @property yii\rbac\DbManager $authManager 
- * @property \yii\web\User|__WebUser $user
- * 
+ * @property \yii\caching\FileCache $cache
+ * @property \app\components\services\DatabaseService $DatabaseService
+ * @property \app\components\services\FileService $FileService
+ * @property \app\components\helpers\ArrayHelper $ArrayHelper
  */
 class __Application {
-}
-
-/**
- * @property app\models\User $identity
- */
-class __WebUser {
 }
